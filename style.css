@@ -1,0 +1,176 @@
+﻿/* Variables CSS para Coherencia de Colores y Modo Oscuro */
+:root {
+    --primary-color: #007bff; /* Azul de Bootstrap */
+    --bg-light: #f8f9fa; /* Fondo claro */
+    --text-light: #212529; /* Texto oscuro en modo claro */
+    --bg-dark: #343a40; /* Fondo oscuro */
+    --text-dark: #f8f9fa; /* Texto claro en modo oscuro */
+    /* Colores para el gradiente de la Homepage */
+    --gradient-color-1: #ee7752;
+    --gradient-color-2: #e73c7e;
+    --gradient-color-3: #23a6d5;
+    --gradient-color-4: #23d5ab;
+    /* Transición suave para el modo oscuro */
+    --transition-duration: 0.3s;
+}
+
+/* Base Body y Transición de Modo Oscuro */
+body {
+    transition: background-color var(--transition-duration) ease, color var(--transition-duration) ease;
+    scroll-behavior: smooth;
+    color: var(--text-light); /* Color por defecto (modo claro) */
+    background-color: var(--bg-light); /* Fondo por defecto (modo claro) */
+}
+
+    /* Sobrescritura de Colores para Modo Oscuro (body.dark) */
+    body.dark {
+        --bg-light: var(--bg-dark); /* El fondo 'claro' ahora es el oscuro */
+        --text-light: var(--text-dark); /* El texto 'claro' ahora es el color claro */
+        background-color: var(--bg-dark);
+        color: var(--text-dark);
+    }
+
+        /* Clases específicas para Modo Oscuro */
+        body.dark .bg-light {
+            background: var(--bg-dark) !important;
+        }
+
+        body.dark .card {
+            background: var(--bg-dark);
+            color: var(--text-dark);
+            border-color: var(--primary-color) !important;
+        }
+
+        body.dark .navbar {
+            background: var(--bg-dark) !important;
+            border-bottom: 1px solid var(--primary-color);
+        }
+
+        body.dark .navbar-brand,
+        body.dark .nav-link {
+            color: var(--text-dark) !important;
+        }
+
+        body.dark i {
+            color: var(--text-dark);
+        }
+
+        /* Asegurar que el icono de GitHub (text-dark) y otros textos oscuros cambien a claro */
+        body.dark .text-dark {
+            color: var(--text-dark) !important;
+        }
+
+        /* **CORRECCIÓN APLICADA:** Hace que el texto 'muted' (tenue) sea legible en modo oscuro */
+        body.dark .text-muted {
+            color: var(--text-dark) !important;
+            opacity: 0.8; /* Lo hace legible, pero más tenue que el texto principal */
+        }
+
+        /* Ajuste específico para el icono de GitHub y X en el footer (ya que son text-dark por defecto) */
+        body.dark .github-icon,
+        body.dark .fab.fa-x-twitter {
+            color: var(--text-dark) !important;
+        }
+
+
+/* 1. Homepage Hero Gradiente Animado */
+.gradient-bg {
+    background: linear-gradient(-45deg, var(--gradient-color-1), var(--gradient-color-2), var(--gradient-color-3), var(--gradient-color-4));
+    background-size: 400% 400%;
+    animation: gradientShift 15s infinite ease;
+}
+
+@keyframes gradientShift {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* Animación de Entrada Suave (fadeInUp) para Homepage */
+#home h1 {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInUp 1.5s ease-out forwards;
+}
+
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 3. Proyectos Card Hover y Animación Heartbeat */
+.project-card {
+    border: 2px solid var(--primary-color) !important;
+    transition: transform var(--transition-duration) ease, box-shadow var(--transition-duration) ease;
+    cursor: pointer;
+    animation: heartbeat 3s infinite ease-in-out;
+}
+
+    .project-card:hover {
+        transform: scale(1.05);
+        box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.2) !important;
+    }
+
+@keyframes heartbeat {
+    0% {
+        transform: scale(1.0);
+    }
+
+    50% {
+        transform: scale(1.02);
+    }
+
+    100% {
+        transform: scale(1.0);
+    }
+}
+
+/* 4. Experiencia Card */
+.experience-card {
+    transition: box-shadow var(--transition-duration) ease;
+}
+
+    .experience-card:hover {
+        box-shadow: 0 0.5rem 1rem rgba(0, 123, 255, 0.3) !important;
+    }
+
+/* Optimización Responsive para Móviles */
+@media (max-width: 768px) {
+    .display-3 {
+        font-size: 2.5rem;
+    }
+
+    .display-5 {
+        font-size: 2rem;
+    }
+
+    .profile-img {
+        width: 150px !important;
+        height: 150px !important;
+    }
+    /* Ajuste de padding para secciones en móviles */
+    section {
+        padding-top: 3rem !important;
+        padding-bottom: 3rem !important;
+    }
+    /* El toggle en navbar es más visible */
+    #darkModeToggle {
+        margin-left: auto;
+    }
+}
+
+/* Mejorar accesibilidad de focus */
+a:focus, button:focus, input:focus, textarea:focus {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+}
